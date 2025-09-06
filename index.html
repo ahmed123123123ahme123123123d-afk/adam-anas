@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ادم وانس للسيارات</title>
+<style>
+  body {
+    margin: 0; padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    color: #222;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+  header {
+    background: #004aad;
+    color: white;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  nav {
+    display: flex;
+    justify-content: flex-start;
+    gap: 25px;
+    font-weight: bold;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  nav a:hover {
+    background: #003080;
+  }
+  /* الصفحة الرئيسية */
+  #home {
+    background: url('https://cdn.motor1.com/images/mgl/MBlPE/s3/2022-kia-sportage-front-quarter.jpg') no-repeat center center/cover;
+    position: relative;
+    padding: 110px 20px 80px 20px;
+    color: white;
+    text-align: center;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+  #home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.47);
+    z-index: 0;
+  }
+  #home .title {
+    position: relative;
+    z-index: 1;
+    font-size: 3.5em;
+    font-weight: 900;
+    color: #ffcccb;
+    margin: 0;
+  }
+  #home .management {
+    position: relative;
+    z-index: 1;
+    font-size: 1.5em;
+    margin-bottom: 24px;
+    color: #f7c6d3;
+  }
+  #home .btn {
+    position: relative;
+    z-index: 1;
+    font-size: 1.3em;
+    background: #0056d4;
+    color: white;
+    border: none;
+    padding: 16px 42px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    user-select: none;
+    width: fit-content;
+    margin: 0 auto;
+    text-decoration: none;
+  }
+  #home .btn:hover {
+    transform: translateX(12px);
+    background: #003a9e;
+  }
+  /* أيقونات التواصل */
+  #home .social-icons {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 1.3em;
+    margin-top: 16px;
+  }
+  #home .social-icons a {
+    color: #cce1ff;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+  #home .social-icons a:hover {
+    transform: translateY(-7px);
+    color: #ffffff;
+  }
+  #home .social-icons svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+  }
+  /* أعمالنا */
+  #cars {
+    padding: 30px 20px;
+  }
+  #cars .title {
+    font-size: 2.4em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #004aad;
+  }
+  #cars .car-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  #cars .car {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 14px;
+    text-align: center;
+    font-weight: bold;
+    color: #222;
+    transition: transform 0.3s ease;
+  }
+  #cars .car:hover {
+    transform: translateY(-10px);
+  }
+  #cars .car img {
+    width: 100%;
+    height: 160px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    object-fit: cover;
+  }
+  /* تواصل */
+  #contact {
+    padding: 25px 20px;
+    max-width: 600px;
+    margin: 0 auto 90px auto;
+  }
+  #contact .title {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #004aad;
+  }
+  .contact-info {
+    background: white;
+    border-radius: 10px;
+    padding: 25px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+  }
+  .contact-info p {
+    font-size: 1.1em;
+    margin: 12px 0;
+  }
+  .contact-info a {
+    color: #004aad;
+    text-decoration: none;
+
+transition: color 0.3s ease;
+    cursor: pointer;
+  }
+  .contact-info a:hover {
+    color: #00296b;
+    text-decoration: underline;
+  }
+  /* طرق الدفع */
+  #payment-methods {
+    max-width: 600px;
+    margin: 0 auto 60px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 25px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  #payment-methods h3 {
+    color: #004aad;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .payment-option {
+    display: inline-block;
+    margin: 0 15px;
+    font-size: 1.2em;
+    color: #004aad;
+    border: 2px solid #004aad;
+    padding: 10px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+    user-select: none;
+    text-decoration: none;
+  }
+  .payment-option:hover {
+    background: #004aad;
+    color: white;
+  }
+  /* footer */
+  footer {
+    background: #003580;
+    color: #cddaea;
+    text-align: center;
+    padding: 18px 10px;
+    font-size: 0.9em;
+    line-height: 1.5em;
+  }
+  /* زر الرجوع للأعلى */
+  #scrollToTop {
+    position: fixed;
+    bottom: 70px;
+    right: 20px;
+    background: #0056d4;
+    color: white;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#cars">أعمالنا</a>
+    <a href="#contact">التواصل</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+    <h1 class="title">معرض سيارات ادم وانس</h1>
+    <p class="management">ادارة محمد حسنين ومصطفى درديري</p>
+    <a href="#cars" class="btn">عرض سيارتنا</a>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank" title="فيسبوك" aria-label="فيسبوك">
+        <!-- أيقونة فيسبوك -->
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px; height:30px;">
+          <path d="M22.675 0h-21.35c-.733 0-1.325 0.592-1.325 1.325v21.351c0 .732.592 1.325 1.325 1.325h11.495v-9.294h-3.128v-3.622h3.128v-2.672c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.466.099 2.797.143v3.24h-1.918c-1.504 0-1.796.715-1.796 1.763v2.31h3.59l-.467 3.622h-3.123v9.293h6.116c.732 0 1.324-.593 1.324-1.325v-21.35c0-.733-.592-1.325-1.325-1.325z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/0101010101010" target="_blank" title="واتساب" aria-label="واتساب">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px; height:30px;">
+          <path d="M12 0C5.372 0 0 5.373 0 12c0 2.111.55 4.086 1.507 5.812L0 24l6.6-1.47A11.969 11.969 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zM8.8 17c-.908 0-1.677-.286-2.3-.752l-1.55.405.414-1.512a4.183 4.183 0 01-1.334-2.985c0-2.307 1.88-4.187 4.2-4.187 1.117 0 2.167.442 2.95 1.237a4.147 4.147 0 011.234 3.075c0 2.309-1.882 4.19-4.2 4.19zm1.195-3.638c-.074-.126-.268-.202-.587-.355-.317-.153-1.875-.93-2.165-1.036-.288-.104-.498-.147-.708.147s-.812 1.036-.994 1.245c-.18.209-.365.234-.682.079-.317-.154-1.34-.494-2.553-1.577-.945-.845-1.582-1.89-1.767-2.268-.185-.378-.02-.583.13-.735.134-.133.317-.348.475-.522.158-.173.21-.295.316-.49.105-.197.052-.37-.026-.523-.078-.154-.707-1.7-.97-2.333-.255-.613-.515-.534-.708-.543-.179-.01-.38-.01-.58-.01-.197 0-.52.074-.793.37-.27.29-1.048 1.02-1.048 2.482s1.073 2.875 1.22 3.075c.146.197 2.1 3.204 5.088 4.49.712.307 1.267.49 1.7.626.712.226 1.36.194 1.872.12.573-.085 1.756-.715 2.006-1.406.246-.693.246-1.287.172-1.406z"/>
+        </svg>
+      </a>
+      <a href="https://twitter.com" target="_blank" title="تويتر" aria-label="تويتر">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px; height:30px;">
+          <path d="M23.954 4.569c-.885.388-1.83.654-2.825.775a4.932 4.932 0 002.163-2.724c-.951.564-2.005.974-3.127 1.195a4.918 4.918 0 00-8.384 4.482c-4.087-.205-7.713-2.165-10.141-5.144a4.822 4.822 0 00-.665 2.475c0 1.708.87 3.214 2.188 4.099a4.904 4.904 0 01-2.228-.616v.061a4.92 4.92 0 003.946 4.827 4.996 4.996 0
+
+
+01-2.224.085 4.936 4.936 0 004.604 3.417A9.867 9.867 0 010 20.29a13.94 13.94 0 007.548 2.212c9.142 0 14.307-7.721 14.307-14.416 0-.22-.005-.438-.015-.653a10.18 10.18 0 002.507-2.594l.002-.003z"/>
+        </svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" title="لينكد إن" aria-label="لينكد إن">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px; height:30px;">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.025-3.039-1.852-3.039-1.853 0-2.135 1.445-2.135 2.938v5.669h-3.553V9.5h3.414v1.507h.047c.476-.9 1.636-1.85 3.365-1.85 3.605 0 4.27 2.373 4.27 5.454v6.84zm-15.414-13.8c-1.146 0-2.08-.93-2.08-2.075 0-1.144.933-2.074 2.08-2.074 1.146 0 2.08.93 2.08 2.074 0 1.144-.933 2.075-2.08 2.075zm1.777 13.8H3.258V9.5h3.552v11.152z"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <section id="cars">
+    <h2 class="title">أعمالنا - سيارات متنوعة</h2>
+    <div class="car-list">
+      <div class="car">
+        <img src="https://media.elbalad.news/2024/10/large/910/3/814.jpg" alt="عربيه كيا سبورتاج 2022" >
+        عربيه كيا سبورتاج 2022
+      </div>
+      <div class="car">
+        <img src="https://media.hatla2eestatic.com/uploads/car/2025/08/12/7037224/full_up_7c4392f1b49323c3f7851cb470259715.jpg" alt="عربيه كيا سبورتاج 2022">
+  عربيه كيا سبورتاج 2022
+      </div>
+      <div class="car">
+        <img src="https://contactcars.fra1.cdn.digitaloceanspaces.com/contactcars-production/Images/Large/Models/240_1.jpg" alt="كيا سبورتاج 2020">
+        عربيه كيا سبورتاج 2020
+      </div>
+      <div class="car">
+        <img src="https://imgy.pro/alamelsyarat/993x560/72019191924446995756293.jpg" alt="كيا سبورتاج 2020 ">
+غربيه كيا سبورتاج 2020
+      </div>
+      <!-- الصور الأربعة الجديدة بالسيارات -->
+      <div class="car">
+        <img src="https://www.nilemotors.com/wp-content/uploads/2015/06/%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9-%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%87%D9%8A%D9%88%D9%86%D8%AF%D8%A7%D9%8A-%D8%A7%D9%84%D9%86%D8%AA%D8%B1%D8%A7-2.jpg" alt="عربيه النترا ام دى">
+     عربيه النترا ام دى
+      </div>
+      <div class="car">
+        <img src="https://media.elbalad.news/2024/10/large/341/8/586.jpg" alt="عربيه النترا ام دى">
+  عربيه النترا ام دى
+      </div>
+      <div class="car">
+        <img src="https://contactcars.fra1.cdn.digitaloceanspaces.com/contactcars-production/Images/Large/UsedCars/d3c212aa-d7b6-46f6-9f33-e9b18ae78341.jpeg" alt="عربيه لانسر شارك">
+    عربيه لانسر شارك
+      </div>
+      <div class="car">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8fVh5akec9CP_WSBKW9FNPpB93o3_TZnXm3F9Mjr3GgC2luYplKrzfpQnDxw9wzm953g&usqp=CAU"  alt="عربيه كيا سيراتو 14">
+         عربيه كيا سيراتو14
+      </div>
+    </div>
+  </section>
+
+  <section id="payment-methods">
+    <h3>طرق الدفع</h3>
+    <a href="https://instapay.com/pay?phone=0101010101010" target="_blank" class="payment-option">إنستاباي</a>
+    <a href="tel:0101010101010" class="payment-option">كاش</a>
+  </section>
+
+  <section id="contact">
+    <h2 class="title">التواصل معانا</h2>
+    <div class="contact-info">
+      <p>الإيميل: <a href="mailto:gshsihs@hdigd.com">gshsihs@hdigd.com</a></p>
+      <p>الهاتف: <a href="tel:010100000054684">01006863518</a></p>
+    </div>
+    <div class="social-icons" style="justify-content: center; font-size: 1.6em; gap: 20px;">
+      <a href="https://www.facebook.com" target="_blank" title="فيسبوك" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24" fill="#3b5998" style="width:30px; height:30px;">
+          <path d="M22.675 0h-21.35c-.733 0-1.325 0.592-1.325 1.325v21.351c0 .732.592 1.325 1.325 1.325h11.495v-9.294h-3.128v-3.622h3.128v-2.672c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.466.099 2.797.143v3.24h-1.918c-1.504 0-1.796.715-1.796 1.763v2.31h3.59l-.467 3.622h-3.123v9.293h6.116c.732 0 1.324-.593 1.324-1.325v-21.35c0-.733-.592-1.325-1.325-1.325z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/0101010101010" target="_blank" title="واتساب" aria-label="واتساب">
+        <svg viewBox="0 0 24 24" fill="#25D366" style="width:30px; height:30px;">
+          <path d="M12 0C5.372 0 0 5.373 0 12c0 2.111.55 4.086 1.507 5.812L0 24l6.6-1.47A11.969 11.969 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zM8.8 17c-.908 0-1.677-.286-2.3-.752l-1.55.405.414-1.512a4.183 4.183 0 01-1.334-2.985c0-2.307 1.88-4.187 4.2-4.187 1.117 0 2.167.442 2.95 1.237a4.147 4.147 0 011.234 3.075c0 2.309-1.882 4.19-4.2
+
+4.19zm1.195-3.638c-.074-.126-.268-.202-.587-.355-.317-.153-1.875-.93-2.165-1.036-.288-.104-.498-.147-.708.147s-.812 1.036-.994 1.245c-.18.209-.365.234-.682.079-.317-.154-1.34-.494-2.553-1.577-.945-.845-1.582-1.89-1.767-2.268-.185-.378-.02-.583.13-.735.134-.133.317-.348.475-.522.158-.173.21-.295.316-.49.105-.197.052-.37-.026-.523-.078-.154-.707-1.7-.97-2.333-.255-.613-.515-.534-.708-.543-.179-.01-.38-.01-.58-.01-.197 0-.52.074-.793.37-.27.29-1.048 1.02-1.048 2.482s1.073 2.875 1.22 3.075c.146.197 2.1 3.204 5.088 4.49.712.307 1.267.49 1.7.626.712.226 1.36.194 1.872.12.573-.085 1.756-.715 2.006-1.406.246-.693.246-1.287.172-1.406z"/>
+        </svg>
+      </a>
+      <a href="https://twitter.com" target="_blank" title="تويتر" aria-label="تويتر">
+        <svg viewBox="0 0 24 24" fill="#1DA1F2" style="width:30px; height:30px;">
+          <path d="M23.954 4.569c-.885.388-1.83.654-2.825.775a4.932 4.932 0 002.163-2.724c-.951.564-2.005.974-3.127 1.195a4.918 4.918 0 00-8.384 4.482c-4.087-.205-7.713-2.165-10.141-5.144a4.822 4.822 0 00-.665 2.475c0 1.708.87 3.214 2.188 4.099a4.904 4.904 0 01-2.228-.616v.061a4.92 4.92 0 003.946 4.827 4.996 4.996 0 01-2.224.085 4.936 4.936 0 004.604 3.417A9.867 9.867 0 010 20.29a13.94 13.94 0 007.548 2.212c9.142 0 14.307-7.721 14.307-14.416 0-.22-.005-.438-.015-.653a10.18 10.18 0 002.507-2.594l.002-.003z"/>
+        </svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" title="لينكد إن" aria-label="لينكد إن">
+        <svg viewBox="0 0 24 24" fill="#0077B5" style="width:30px; height:30px;">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.025-3.039-1.852-3.039-1.853 0-2.135 1.445-2.135 2.938v5.669h-3.553V9.5h3.414v1.507h.047c.476-.9 1.636-1.85 3.365-1.85 3.605 0 4.27 2.373 4.27 5.454v6.84zm-15.414-13.8c-1.146 0-2.08-.93-2.08-2.075 0-1.144.933-2.074 2.08-2.074 1.146 0 2.08.93 2.08 2.074 0 1.144-.933 2.075-2.08 2.075zm1.777 13.8H3.258V9.5h3.552v11.152z"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer> معرض ادم وانس للسيارات 
+</footer>
+
+<button id="scrollToTop" title="العودة للأعلى">&#8679;</button>
+
+<script>
+  const scrollToTopBtn = document.getElementById('scrollToTop');
+  window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 150) {
+      scrollToTopBtn.style.display = 'flex';
+    } else {
+      scrollToTopBtn.style.display = 'none';
+    }
+  });
+  scrollToTopBtn.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+</script>
+
+</body>
+</html>
